@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revome — Where Singapore Finds Its Next Car.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #0D0F14;
+    --ink-mid:   #3A3F4B;
+    --ink-dim:   #8A919E;
+    --paper:     #F7F5F0;
+    --paper-alt: #EFECE5;
+    --teal:      #007A65;
+    --teal-light:#E6F4F1;
+    --red:       #C0392B;
+    --amber:     #D4880A;
+    --amber-light:#FDF3DC;
+    --rule:      rgba(13,15,20,0.1);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Outfit', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  /* ── ANIMATED SECTIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity:1; transform:none; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top:0; z-index:100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 60px;
+    display: flex; align-items:center; justify-content:space-between;
+    height: 60px;
+  }
+  .logo-sm {
+    font-family:'Playfair Display', serif;
+    font-weight:700; font-size:1.1rem; letter-spacing:-.5px;
+  }
+  .logo-sm span { color: var(--teal); font-style:italic; }
+  .header-tag {
+    font-size:0.72rem; font-weight:600; letter-spacing:.8px;
+    text-transform:uppercase; color:var(--ink-dim);
+  }
+  .header-cta {
+    background:var(--ink); color:var(--paper);
+    border:none; border-radius:6px; padding:8px 18px;
+    font-family:'Outfit',sans-serif; font-size:0.78rem; font-weight:600;
+    cursor:pointer; letter-spacing:.3px; transition:background .2s;
+  }
+  .header-cta:hover { background:#1e2330; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: flex; flex-direction:column; justify-content:center;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero::after {
+    content:'';
+    position:absolute; bottom:0; right:0;
+    width:55%; height:100%;
+    background: radial-gradient(ellipse 70% 80% at 80% 50%,
+      rgba(0,122,101,.07), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow {
+    display:inline-flex; align-items:center; gap:10px;
+    margin-bottom:28px;
+  }
+  .eyebrow-rule { width:32px; height:2px; background:var(--teal); }
+  .eyebrow-text {
+    font-size:0.75rem; font-weight:600; letter-spacing:1.2px;
+    text-transform:uppercase; color:var(--teal);
+  }
+  .hero h1 {
+    font-family:'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight:900; line-height:1.0;
+    letter-spacing:-2px;
+    max-width:820px;
+    margin-bottom:32px;
+  }
+  .hero h1 em { color:var(--teal); font-style:italic; }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight:300; color:var(--ink-mid);
+    max-width:560px; line-height:1.7;
+    margin-bottom:48px;
+  }
+  .hero-stats {
+    display:flex; gap:48px; flex-wrap:wrap;
+  }
+  .hero-stat {}
+  .hero-stat .num {
+    font-family:'Playfair Display',serif;
+    font-size:2.4rem; font-weight:700;
+    color:var(--ink); line-height:1;
+  }
+  .hero-stat .num span { color:var(--teal); }
+  .hero-stat .label {
+    font-size:0.78rem; color:var(--ink-dim);
+    margin-top:4px; font-weight:400;
+  }
+  .hero-divider { width:1px; background:var(--rule); align-self:stretch; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px 60px;
+    position:relative; overflow:hidden;
+  }
+  .pull-quote::before {
+    content:'\201C';
+    font-family:'Playfair Display',serif;
+    font-size:20rem; line-height:.7;
+    color:rgba(255,255,255,.04);
+    position:absolute; top:-20px; left:30px;
+    pointer-events:none;
+  }
+  .pull-quote blockquote {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight:700; line-height:1.4;
+    max-width:800px; position:relative; z-index:1;
+    margin-bottom:20px;
+  }
+  .pull-quote blockquote em { color:#6ECFBE; font-style:italic; }
+  .pull-quote cite {
+    font-size:0.8rem; color:rgba(247,245,240,.45);
+    font-style:normal; letter-spacing:.5px;
+  }
+
+  /* ── SECTION ── */
+  .section { padding:80px 60px; border-bottom:1px solid var(--rule); }
+  .section.alt { background:var(--paper-alt); }
+  .section-label {
+    display:inline-flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+  .section-label .rule { width:24px; height:2px; background:var(--teal); }
+  .section-label .txt {
+    font-size:0.7rem; font-weight:600; letter-spacing:1.2px;
+    text-transform:uppercase; color:var(--teal);
+  }
+  .section h2 {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight:700; line-height:1.1;
+    letter-spacing:-.5px; margin-bottom:16px;
+  }
+  .section-intro {
+    font-size:1.05rem; color:var(--ink-mid); font-weight:300;
+    line-height:1.7; max-width:600px; margin-bottom:48px;
+  }
+
+  /* ── THE PROBLEM ── */
+  .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); }
+  .problem-item {
+    background:var(--paper); padding:32px;
+    transition:background .2s;
+  }
+  .problem-item:hover { background:var(--paper-alt); }
+  .problem-num {
+    font-family:'Playfair Display',serif; font-size:3rem;
+    font-weight:900; color:var(--rule); line-height:1;
+    margin-bottom:12px;
+  }
+  .problem-title { font-size:1rem; font-weight:600; margin-bottom:8px; }
+  .problem-desc { font-size:0.85rem; color:var(--ink-mid); line-height:1.65; }
+  .problem-stat {
+    margin-top:14px; display:inline-block;
+    background:rgba(192,57,43,.08); border-left:3px solid var(--red);
+    padding:6px 12px; font-size:0.78rem; color:var(--red); font-weight:500;
+  }
+
+  /* ── SOLUTION CARDS ── */
+  .solution-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .solution-card {
+    border:1px solid var(--rule); border-radius:4px; padding:28px;
+    position:relative; overflow:hidden;
+    transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .solution-card:hover {
+    border-color:var(--teal); transform:translateY(-4px);
+    box-shadow:0 12px 40px rgba(0,122,101,.08);
+  }
+  .solution-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--teal); transform:scaleX(0); transform-origin:left;
+    transition:transform .3s ease;
+  }
+  .solution-card:hover::before { transform:scaleX(1); }
+  .sol-icon { font-size:1.8rem; margin-bottom:16px; }
+  .sol-title { font-size:1rem; font-weight:600; margin-bottom:8px; }
+  .sol-desc { font-size:0.83rem; color:var(--ink-mid); line-height:1.65; }
+  .sol-tag {
+    display:inline-block; margin-top:14px;
+    background:var(--teal-light); color:var(--teal);
+    border-radius:3px; padding:3px 10px;
+    font-size:0.68rem; font-weight:600; letter-spacing:.4px;
+  }
+
+  /* ── DASHBOARD PREVIEW ── */
+  .dashboard-preview {
+    background:var(--ink); border-radius:8px; padding:24px;
+    position:relative; overflow:hidden;
+  }
+  .dp-bar {
+    display:flex; align-items:center; gap:8px; margin-bottom:20px;
+  }
+  .dp-dot { width:10px;height:10px; border-radius:50%; }
+  .dp-title { font-size:0.7rem; color:rgba(247,245,240,.3); margin-left:6px; }
+  .dp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
+  .dp-card {
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+    border-radius:6px; padding:14px;
+  }
+  .dp-card-label { font-size:0.62rem; color:rgba(247,245,240,.4); text-transform:uppercase; letter-spacing:.5px; margin-bottom:7px; }
+  .dp-card-val { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:#6ECFBE; }
+  .dp-card-sub { font-size:0.65rem; color:rgba(247,245,240,.35); margin-top:4px; }
+  .dp-row { display:flex; gap:8px; }
+  .dp-pill {
+    background:rgba(110,207,190,.1); border:1px solid rgba(110,207,190,.2);
+    color:#6ECFBE; border-radius:3px; padding:3px 9px;
+    font-size:0.65rem; font-weight:500;
+  }
+  .dp-pill.amber { background:rgba(212,136,10,.1); border-color:rgba(212,136,10,.2); color:#F0B429; }
+  .dp-pill.red { background:rgba(192,57,43,.1); border-color:rgba(192,57,43,.2); color:#E57373; }
+
+  /* ── TRACTION TABLE ── */
+  .roadmap { display:grid; grid-template-columns:repeat(4,1fr); gap:0; background:var(--rule); }
+  .roadmap-phase {
+    background:var(--paper); padding:28px 24px;
+    transition:background .2s;
+    position:relative;
+  }
+  .roadmap-phase.active { background:var(--teal); color:white; }
+  .roadmap-phase.active .phase-num { color:rgba(255,255,255,.3); }
+  .roadmap-phase.active .phase-title { color:white; }
+  .roadmap-phase.active .phase-items li { color:rgba(255,255,255,.8); }
+  .roadmap-phase.active .phase-items li::before { color:white; }
+  .roadmap-phase.active .phase-cost { color:rgba(255,255,255,.7); }
+  .phase-num {
+    font-family:'Playfair Display',serif; font-size:2.5rem;
+    font-weight:900; color:var(--rule); line-height:1; margin-bottom:8px;
+  }
+  .phase-tag {
+    font-size:0.65rem; font-weight:600; letter-spacing:.8px;
+    text-transform:uppercase; margin-bottom:10px;
+    color:inherit; opacity:.6;
+  }
+  .roadmap-phase.active .phase-tag { color:white; opacity:.7; }
+  .phase-title { font-size:0.95rem; font-weight:600; margin-bottom:12px; }
+  .phase-items { list-style:none; }
+  .phase-items li {
+    font-size:0.78rem; color:var(--ink-mid); padding:4px 0;
+    line-height:1.4;
+  }
+  .phase-items li::before { content:'→ '; color:var(--teal); font-weight:600; }
+  .roadmap-phase.active .phase-items li::before { color:rgba(255,255,255,.6); }
+  .phase-cost {
+    margin-top:16px; font-size:0.72rem; font-weight:600; color:var(--ink-dim);
+  }
+
+  /* ── MONEY MODEL ── */
+  .money-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .money-card {
+    background:var(--paper); border:1px solid var(--rule); padding:28px;
+    border-radius:4px; transition:border-color .2s;
+  }
+  .money-card:hover { border-color:var(--teal); }
+  .money-icon { font-size:1.6rem; margin-bottom:12px; }
+  .money-title { font-size:0.95rem; font-weight:600; margin-bottom:6px; }
+  .money-desc { font-size:0.82rem; color:var(--ink-mid); line-height:1.6; margin-bottom:12px; }
+  .money-potential {
+    font-size:0.75rem; font-weight:600; color:var(--teal);
+    background:var(--teal-light); padding:5px 10px; border-radius:3px;
+    display:inline-block;
+  }
+
+  /* ── COMPARE ── */
+  .vs-table { width:100%; border-collapse:collapse; }
+  .vs-table th {
+    padding:12px 16px; text-align:left;
+    font-size:0.7rem; letter-spacing:.8px; text-transform:uppercase;
+    color:var(--ink-dim); border-bottom:2px solid var(--rule); font-weight:600;
+  }
+  .vs-table th.us { color:var(--teal); }
+  .vs-table td { padding:13px 16px; border-bottom:1px solid var(--rule); font-size:0.85rem; }
+  .vs-table tr:hover td { background:var(--paper-alt); }
+  .check { color:var(--teal); font-weight:600; }
+  .cross { color:var(--red); }
+  .partial { color:var(--amber); }
+  .feature-name { font-weight:500; }
+
+  /* ── CTA FOOTER ── */
+  .cta-section {
+    padding:100px 60px;
+    background:var(--ink); color:var(--paper);
+    display:grid; grid-template-columns:1fr auto; gap:60px; align-items:center;
+  }
+  .cta-section h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,4vw,3.2rem); font-weight:900;
+    line-height:1.1; letter-spacing:-1px; margin-bottom:16px;
+  }
+  .cta-section h2 em { color:#6ECFBE; font-style:italic; }
+  .cta-section p { font-size:1rem; color:rgba(247,245,240,.55); line-height:1.7; max-width:480px; }
+  .cta-actions { display:flex; flex-direction:column; gap:12px; align-items:flex-end; }
+  .cta-btn-main {
+    background:#6ECFBE; color:var(--ink);
+    border:none; border-radius:6px; padding:16px 36px;
+    font-family:'Outfit',sans-serif; font-weight:700; font-size:0.95rem;
+    cursor:pointer; white-space:nowrap; transition:background .2s, transform .15s;
+    letter-spacing:.2px;
+  }
+  .cta-btn-main:hover { background:#5bbfae; transform:translateY(-2px); }
+  .cta-btn-sec {
+    background:transparent; color:rgba(247,245,240,.5);
+    border:1px solid rgba(247,245,240,.15); border-radius:6px;
+    padding:12px 28px; font-family:'Outfit',sans-serif; font-size:0.85rem;
+    cursor:pointer; white-space:nowrap; transition:all .2s;
+  }
+  .cta-btn-sec:hover { color:var(--paper); border-color:rgba(247,245,240,.4); }
+  .contact-line {
+    margin-top:12px; font-size:0.75rem; color:rgba(247,245,240,.3);
+    text-align:right;
+  }
+
+  /* ── PAGE FOOTER ── */
+  footer {
+    padding:24px 60px; border-top:1px solid var(--rule);
+    display:flex; justify-content:space-between;
+    font-size:0.75rem; color:var(--ink-dim);
+  }
+
+  @media(max-width:900px) {
+    header, .hero, .section, .pull-quote, .cta-section, footer { padding-left:24px; padding-right:24px; }
+    .hero h1 { letter-spacing:-1px; }
+    .problem-grid, .solution-grid, .roadmap { grid-template-columns:1fr; }
+    .money-grid { grid-template-columns:1fr; }
+    .cta-section { grid-template-columns:1fr; }
+    .cta-actions { align-items:flex-start; }
+    .dp-grid { grid-template-columns:1fr 1fr; }
+    .hero-stats { gap:28px; }
+    .hero-divider { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-sm">Rev<span>ome</span></div>
+  <div class="header-tag">revome.sg · Community Pitch · 2026</div>
+  <button class="header-cta" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">Get Involved →</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow reveal">
+    <div class="eyebrow-rule"></div>
+    <div class="eyebrow-text">The Problem Is Real. The Solution Is Ready.</div>
+  </div>
+  <h1 class="reveal" style="transition-delay:.1s">
+    Singapore Deserves a Car<br>Marketplace That Works<br><em>For Buyers.</em>
+  </h1>
+  <p class="hero-sub reveal" style="transition-delay:.2s">
+    Every year, Singaporeans spend billions buying used cars on platforms built to serve dealers. Revome flips that — transparent pricing, verified reviews, and AI-powered search. Where Singapore finds its next car.
+  </p>
+  <div class="hero-stats reveal" style="transition-delay:.3s">
+    <div class="hero-stat">
+      <div class="num">2.6<span>M</span></div>
+      <div class="label">Monthly visitors on sgCarMart</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="num">70<span>%</span></div>
+      <div class="label">Of used car transactions go through one platform</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="num">$0</div>
+      <div class="label">Buyer-first features on any SG car platform today</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="num">14<span>k+</span></div>
+      <div class="label">Idle COEs sitting in used car listings right now</div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote reveal">
+  <blockquote>
+    "A CCCS investigation found dealers submitting <em>AI-generated 5-star reviews</em> using customers' details without consent — through the platform's own QR system. The platform's proposed fix was SMS verification."
+  </blockquote>
+  <cite>CCCS Investigation Finding, 2024 — The problem Revome was built to make structurally impossible.</cite>
+</div>
+
+<!-- THE PROBLEM -->
+<section class="section reveal">
+  <div class="section-label"><div class="rule"></div><div class="txt">The Problem</div></div>
+  <h2>Four Ways Buyers Get Burned</h2>
+  <p class="section-intro">sgCarMart dominates Singapore's used car market — but it was built for dealers who pay for listings, not buyers who make life-changing purchases.</p>
+
+  <div class="problem-grid">
+    <div class="problem-item">
+      <div class="problem-num">01</div>
+      <div class="problem-title">Fake Reviews Are Rampant</div>
+      <div class="problem-desc">Dealers submit AI-generated 5-star reviews using customers' details — without their knowledge. Reviews are the primary trust signal buyers use, and the platform's QR-based system makes this trivially easy to abuse.</div>
+      <div class="problem-stat">CCCS-investigated. Still happening.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">02</div>
+      <div class="problem-title">COE Is Hidden in Plain Sight</div>
+      <div class="problem-desc">With Cat A COE at $102,009, a 5-year-old car has ~$51,000 of COE value embedded in its price — yet no listing explains this. Buyers routinely overpay because the maths is never shown.</div>
+      <div class="problem-stat">~$51k invisible cost in every Cat A listing</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">03</div>
+      <div class="problem-title">The UX Is Actively Hostile</div>
+      <div class="problem-desc">Forced pop-up ads before you can browse. Search filters that reset when you leave the page. A laggy, crash-prone app. The platform's product hasn't kept up with what users expect in 2026.</div>
+      <div class="problem-stat">Top complaint in App Store reviews</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">04</div>
+      <div class="problem-title">Rankings Are Pay-to-Win</div>
+      <div class="problem-desc">Dealer visibility is determined by ad spend, not performance. A dealer with 3 unresolved complaints can sit at the top of every search result if they pay enough. Buyers have no way to know.</div>
+      <div class="problem-stat">No independent dealer accountability</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SOLUTION -->
+<section class="section alt reveal">
+  <div class="section-label"><div class="rule"></div><div class="txt">The Solution</div></div>
+  <h2>Revome — Built Different</h2>
+  <p class="section-intro">Six features that don't exist anywhere else in Singapore's car market. Each one addresses a specific, documented failure of the incumbent.</p>
+
+  <div class="solution-grid">
+    <div class="solution-card">
+      <div class="sol-icon">🔐</div>
+      <div class="sol-title">Purchase-Gated Verified Reviews</div>
+      <div class="sol-desc">Reviews only unlock after a confirmed sales agreement is signed in-platform. SingPass identity match. AI scan for generated patterns. One review per transaction. Structurally tamper-proof — not just policy-prohibited.</div>
+      <div class="sol-tag">TRUST</div>
+    </div>
+    <div class="solution-card">
+      <div class="sol-icon">📊</div>
+      <div class="sol-title">COE Value in Every Price</div>
+      <div class="sol-desc">Every listing shows exactly how much COE value is embedded in the asking price, calculated using LTA's PQP. Updated automatically after every bidding round via the data.gov.sg API. No maths required from the buyer.</div>
+      <div class="sol-tag">TRANSPARENCY</div>
+    </div>
+    <div class="solution-card">
+      <div class="sol-icon">✦</div>
+      <div class="sol-title">AI Natural Language Search</div>
+      <div class="sol-desc">Buyers describe their dream car in plain English. "Family SUV hybrid, under $150k, low mileage, good for road trips." The AI matches against verified listings and explains exactly why each result fits — no dropdowns, no guesswork.</div>
+      <div class="sol-tag">EXPERIENCE</div>
+    </div>
+    <div class="solution-card">
+      <div class="sol-icon">⚖️</div>
+      <div class="sol-title">3-Strike Dealer Discipline</div>
+      <div class="sol-desc">Verified complaints about pressure tactics, undisclosed defects, or bait-and-switch trigger a public strike record. 5 strikes = suspension. Dealers ranked by verified reviews and response time — not ad spend. Strikes cannot be bought away.</div>
+      <div class="sol-tag">ACCOUNTABILITY</div>
+    </div>
+    <div class="solution-card">
+      <div class="sol-icon">🧮</div>
+      <div class="sol-title">True Cost & PARF Calculator</div>
+      <div class="sol-desc">Full buy-to-scrap financial model: OMV, ARF tiers, COE, GST, loan interest, and the updated Budget 2026 PARF rebate structure. Old scheme vs new scheme side-by-side. Monthly cost of ownership in one number.</div>
+      <div class="sol-tag">CLARITY</div>
+    </div>
+    <div class="solution-card">
+      <div class="sol-icon">📈</div>
+      <div class="sol-title">Live Market Intelligence Dashboard</div>
+      <div class="sol-desc">Total listings = live Idle COE Pool signal. Top 10 brands with EV/Hybrid/ICE split and month-on-month trends. COE price history. Average days-on-market as a market velocity indicator. No other platform shows any of this.</div>
+      <div class="sol-tag">INSIGHT</div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section class="section reveal">
+  <div class="section-label"><div class="rule"></div><div class="txt">Product Preview</div></div>
+  <h2>It Already Exists.</h2>
+  <p class="section-intro">The full interactive prototype is live. Every screen, every calculator, every feature shown below is functional and clickable today.</p>
+
+  <div class="dashboard-preview">
+    <div class="dp-bar">
+      <div class="dp-dot" style="background:#FF5F57"></div>
+      <div class="dp-dot" style="background:#FFBD2E"></div>
+      <div class="dp-dot" style="background:#28C840"></div>
+      <div class="dp-title">revome.sg — Market Dashboard</div>
+    </div>
+    <div class="dp-grid">
+      <div class="dp-card">
+        <div class="dp-card-label">Active Listings · Idle COE Pool</div>
+        <div class="dp-card-val">14,832</div>
+        <div class="dp-card-sub">↑ 312 new this week · each = 1 idle COE</div>
+      </div>
+      <div class="dp-card">
+        <div class="dp-card-label">Avg Days on Market</div>
+        <div class="dp-card-val">28</div>
+        <div class="dp-card-sub">↓ 4 days vs last month</div>
+      </div>
+      <div class="dp-card">
+        <div class="dp-card-label">Cat A COE Premium</div>
+        <div class="dp-card-val">$102k</div>
+        <div class="dp-card-sub">↑ $2,009 vs prev round</div>
+      </div>
+    </div>
+    <div class="dp-row">
+      <div class="dp-pill">✓ Zero pop-up ads</div>
+      <div class="dp-pill">✓ Verified reviews only</div>
+      <div class="dp-pill amber">⚠ CarHub Asia — Under Review</div>
+      <div class="dp-pill">✓ COE value in every listing</div>
+      <div class="dp-pill red">Budget 2026 PARF cut built in</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section alt reveal">
+  <div class="section-label"><div class="rule"></div><div class="txt">Go-To-Market</div></div>
+  <h2>Four Stages. Minimal Capital.</h2>
+  <p class="section-intro">A capital-light path from prototype to live product. No VC required to reach Stage 3. Revenue before developer costs.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-phase active">
+      <div class="phase-num">01</div>
+      <div class="phase-tag">Now · Weeks 1–4</div>
+      <div class="phase-title">Validate</div>
+      <ul class="phase-items">
+        <li>Deploy prototype on Vercel</li>
+        <li>Register revome.sg</li>
+        <li>Share in SG car communities</li>
+        <li>Measure real user response</li>
+      </ul>
+      <div class="phase-cost">Cost: ~$15 (domain only)</div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-num">02</div>
+      <div class="phase-tag">Months 2–4</div>
+      <div class="phase-title">Build MVP</div>
+      <ul class="phase-items">
+        <li>Airtable listings database</li>
+        <li>Webflow/Framer site</li>
+        <li>Manual AI search concierge</li>
+        <li>Real dealer outreach begins</li>
+      </ul>
+      <div class="phase-cost">Cost: ~$50–100/month</div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-num">03</div>
+      <div class="phase-tag">Months 5–9</div>
+      <div class="phase-title">Automate</div>
+      <ul class="phase-items">
+        <li>LTA COE API integration</li>
+        <li>AI search fully automated</li>
+        <li>Review system live</li>
+        <li>First monetisation revenue</li>
+      </ul>
+      <div class="phase-cost">Cost: ~$100–200/month</div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-num">04</div>
+      <div class="phase-tag">Month 9+</div>
+      <div class="phase-title">Scale</div>
+      <ul class="phase-items">
+        <li>SingPass verified reviews</li>
+        <li>Mobile app (React Native)</li>
+        <li>B2B data subscriptions</li>
+        <li>Regional expansion</li>
+      </ul>
+      <div class="phase-cost">Cost: Part-time dev hire</div>
+    </div>
+  </div>
+</section>
+
+<!-- MONETISATION -->
+<section class="section reveal">
+  <div class="section-label"><div class="rule"></div><div class="txt">Business Model</div></div>
+  <h2>Revenue Without Selling Out Buyers.</h2>
+  <p class="section-intro">Every revenue stream is structurally aligned with buyers getting better outcomes. No ads. No pay-to-rank. No dealer-sponsored features — ever.</p>
+
+  <div class="money-grid">
+    <div class="money-card">
+      <div class="money-icon">💳</div>
+      <div class="money-title">Buyer Premium Subscription</div>
+      <div class="money-desc">$9.90–$14.90/month unlocks price history on any listing, fair price scores vs 30-day market median, instant COE alert notifications, and saved search persistence. Serious buyers spending $100k+ will pay for this edge.</div>
+      <div class="money-potential">↗ $10–15/user/month</div>
+    </div>
+    <div class="money-card">
+      <div class="money-icon">📋</div>
+      <div class="money-title">Inspection Concierge</div>
+      <div class="money-desc">Revome arranges and coordinates a VICOM/STA inspection on the buyer's behalf for a flat $150–$250 fee. We remove the friction; the inspection centre does the work. Zero liability, pure coordination margin.</div>
+      <div class="money-potential">↗ $150–250 per transaction</div>
+    </div>
+    <div class="money-card">
+      <div class="money-icon">🏦</div>
+      <div class="money-title">Transparent Financing Referral</div>
+      <div class="money-desc">Show buyers the best available loan rate from 3 banks directly in the calculator — fully disclosed referral fee if they proceed. Buyer benefits from comparison. Bank pays referral. At $70k avg loan, 0.5–1% referral = $350–700 per funded loan.</div>
+      <div class="money-potential">↗ $350–700 per funded loan</div>
+    </div>
+    <div class="money-card">
+      <div class="money-icon">📊</div>
+      <div class="money-title">B2B Data API</div>
+      <div class="money-desc">After 6–12 months of listing data, Revome's proprietary price trends, EV adoption curves, and COE idle pool signals are valuable to insurers, banks, fleet operators, and auto media. Sold as a data subscription — not visible to buyers at all.</div>
+      <div class="money-potential">↗ $500–2,000/month per client</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section alt reveal">
+  <div class="section-label"><div class="rule"></div><div class="txt">Competitive Position</div></div>
+  <h2>What Nobody Else Has Built.</h2>
+  <p class="section-intro">15 features. Revome has all of them. The incumbent has three.</p>
+
+  <table class="vs-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th class="us">Revome</th>
+        <th>sgCarMart</th>
+        <th>Carro / Carsome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="feature-name">Purchase-gated verified reviews</td><td class="check">✓ Built-in</td><td class="cross">✗ Gameable QR</td><td class="partial">~ Varies</td></tr>
+      <tr><td class="feature-name">AI natural language search</td><td class="check">✓ Claude-powered</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td class="feature-name">COE value shown in every listing</td><td class="check">✓ Automatic</td><td class="cross">✗</td><td class="partial">~ Sometimes</td></tr>
+      <tr><td class="feature-name">Idle COE Pool market signal</td><td class="check">✓ Live</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td class="feature-name">Budget 2026 PARF calculator</td><td class="check">✓ Old vs new</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td class="feature-name">Top 10 brands MoM trend (EV/Hybrid/ICE)</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      <tr><td class="feature-name">Dealer 3-strike public discipline system</td><td class="check">✓</td><td class="partial">~ BuySafe only</td><td class="cross">✗</td></tr>
+      <tr><td class="feature-name">Zero pop-up / interstitial ads</td><td class="check">✓ Always</td><td class="cross">✗ Forced pop-ups</td><td class="partial">~</td></tr>
+      <tr><td class="feature-name">Pay-to-rank dealer listings</td><td class="check">✓ Never</td><td class="cross">✗ Core revenue</td><td class="cross">✗ Core revenue</td></tr>
+      <tr><td class="feature-name">Price inflation flagging</td><td class="check">✓ vs 30-day median</td><td class="cross">✗</td><td class="partial">~</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div>
+    <h2>Ready to Build<br><em>Singapore's Most Trusted</em><br>Car Marketplace?</h2>
+    <p>The prototype is live. The research is done. The market gap is real and documented. Revome is ready — what's needed now is community validation and the right people who share the vision.</p>
+  </div>
+  <div class="cta-actions">
+    <button class="cta-btn-main" onclick="alert('Try the live prototype — share your feedback!')">Try the Live Prototype →</button>
+    <button class="cta-btn-sec" onclick="alert('Reach out to discuss the idea!')">Discuss the Idea</button>
+    <div class="contact-line">revome.sg · Where Singapore Finds Its Next Car. · Singapore 2026</div>
+  </div>
+</section>
+
+<footer>
+  <div>Revome — Where Singapore Finds Its Next Car. · All market data from LTA data.gov.sg</div>
+  <div>Not affiliated with sgCarMart, Carro, or any existing platform</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+        // stagger children
+        e.target.querySelectorAll('.problem-item, .solution-card, .roadmap-phase, .money-card').forEach((child, i) => {
+          child.style.transitionDelay = (i * 0.08) + 's';
+          child.style.opacity = '0';
+          child.style.transform = 'translateY(16px)';
+          child.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          setTimeout(() => {
+            child.style.opacity = '1';
+            child.style.transform = 'none';
+          }, 100 + i * 80);
+        });
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
